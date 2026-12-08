@@ -1,0 +1,22 @@
+name: ScheduleAssistant
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  ScheduleAssistant:
+    type: application
+    platform: iOS
+    sources:
+      - ScheduleAssistant
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.scheduleassistant
+        PRODUCT_NAME: 日程助手
+        SWIFT_VERSION: '5.0'
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 日程助手
+        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: 用于将你确认的课程和任务添加到系统日历。
+        INFOPLIST_KEY_NSCalendarsUsageDescription: 用于将你确认的课程和任务添加到系统日历。
+        TARGETED_DEVICE_FAMILY: '1,2'
+
