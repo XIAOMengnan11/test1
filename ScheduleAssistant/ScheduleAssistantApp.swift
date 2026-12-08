@@ -89,11 +89,11 @@ struct ContentView: View {
                         }.disabled(busy)
                         if busy { ProgressView("正在处理…") }
                     } footer: { Text("图片文字在设备上识别，不上传服务器。") }
-                    Section("识别文字（可修改）") {
+                    Section {
                         TextEditor(text: $recognized).frame(minHeight: 180)
                         Button("从文字生成待核对日程") { candidates = ScheduleParser.parse(recognized); alertMessage = "生成了 \(candidates.count) 条日程。未匹配的文字不会导入，请对照原图检查。"; showAlert = true }
                             .disabled(recognized.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    } footer: { Text("每行写一条，例如：12月12日 09:00-10:30 高数 @教学楼；或 周一 08:00-09:30 英语 @A101。课程表图片如为网格，请把每门课整理成一行，并补充日期或星期和时间。") }
+                    } header: { Text("识别文字（可修改）") } footer: { Text("每行写一条，例如：12月12日 09:00-10:30 高数 @教学楼；或 周一 08:00-09:30 英语 @A101。课程表图片如为网格，请把每门课整理成一行，并补充日期或星期和时间。") }
                     if !candidates.isEmpty {
                         Section("待核对：\(candidates.count) 条") {
                             ForEach(candidates) { item in
