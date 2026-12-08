@@ -1,0 +1,29 @@
+name: Build iPhone IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS application
+        run: |
+          xcodebuild -project ScheduleAssistant.xcodeproj -scheme ScheduleAssistant \
+            -configuration Release -sdk iphoneos -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/package/Payload"
+          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/日程助手.app" "$RUNNER_TEMP/package/Payload/"
+          cd "$RUNNER_TEMP/package"
+          zip -qry "$GITHUB_WORKSPACE/ScheduleAssistant-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScheduleAssistant-unsigned
+          path: ScheduleAssistant-unsigned.ipa
+          if-no-files-found: error
+
